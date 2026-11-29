@@ -1,0 +1,16 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: nutra
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/nutradb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:sua_senha_local}
+    driver-class-name: org.postgresql.Driver
+    
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
