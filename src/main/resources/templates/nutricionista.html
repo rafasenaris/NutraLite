@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Painel do Nutricionista</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <script th:src="@{/js/main.js(v=3)}" defer></script>
+    <script th:src="@{/js/main.js(v=4)}" defer></script>
 </head>
 
 <body class="app-layout">
@@ -63,13 +63,59 @@
                             <td th:text="${p.ultimoPeso}"></td>
                             <td th:text="${p.ultimoImc}"></td>
                             <td>
-                                <a th:href="@{/pacientes/{id}(id=${p.id})}" class="btn btn-primary btn-auto">Ver Perfil</a>
+                                <div class="form-actions">
+                                    <a th:href="@{/pacientes/{id}(id=${p.id})}" class="btn btn-primary btn-auto">Ver Perfil</a>
+                                    <button
+                                        type="button"
+                                        class="btn btn-danger btn-auto"
+                                        data-excluir-paciente
+                                        th:data-paciente-id="${p.id}"
+                                        th:data-paciente-nome="${p.nome}"
+                                    >
+                                        Excluir
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
+
+        <!-- MODAL DE DUPLA CONFIRMAÇÃO DE EXCLUSÃO -->
+        <dialog id="modal-excluir-paciente" aria-labelledby="titulo-modal-excluir">
+            <h2 id="titulo-modal-excluir">Excluir Paciente</h2>
+
+            <form id="form-excluir-paciente" class="form-stack" method="post">
+                <p>
+                    Tem certeza que deseja excluir o paciente <strong id="nome-paciente-excluir"></strong>?
+                    Todos os dados cadastrais, anamnese e histórico de consultas serão apagados permanentemente.
+                </p>
+
+                <label style="display: flex; align-items: center; gap: 10px; font-weight: 500; cursor: pointer; padding-left: 0;">
+                    <input type="checkbox" id="confirmar-exclusao-check" style="width: 18px; height: 18px; flex-shrink: 0;">
+                    <span>Confirmo que desejo excluir permanentemente este paciente.</span>
+                </label>
+
+                <div class="form-actions">
+                    <button
+                        type="button"
+                        class="btn btn-secondary btn-auto"
+                        onclick="this.closest('dialog').close()"
+                    >
+                        Cancelar
+                    </button>
+                    <button
+                        type="submit"
+                        id="btn-confirmar-exclusao"
+                        class="btn btn-danger btn-auto"
+                        disabled
+                    >
+                        Confirmar Exclusão
+                    </button>
+                </div>
+            </form>
+        </dialog>
     </main>
 </body>
 

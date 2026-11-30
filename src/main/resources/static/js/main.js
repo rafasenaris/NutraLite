@@ -42,6 +42,41 @@
         });
     }
 
+    // 2.1. MODAL DE DUPLA CONFIRMAÇÃO PARA EXCLUIR PACIENTE
+    const modalExcluir = document.getElementById('modal-excluir-paciente');
+    if (modalExcluir) {
+        const formExcluir = document.getElementById('form-excluir-paciente');
+        const nomeExcluir = document.getElementById('nome-paciente-excluir');
+        const checkConfirmar = document.getElementById('confirmar-exclusao-check');
+        const btnConfirmar = document.getElementById('btn-confirmar-exclusao');
+
+        modalExcluir.addEventListener('click', (event) => {
+            const rect = modalExcluir.getBoundingClientRect();
+            const clicouFora =
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom;
+            if (clicouFora) modalExcluir.close();
+        });
+
+        checkConfirmar?.addEventListener('change', () => {
+            if (btnConfirmar) btnConfirmar.disabled = !checkConfirmar.checked;
+        });
+
+        document.querySelectorAll('[data-excluir-paciente]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.pacienteId;
+                const nome = btn.dataset.pacienteNome || '';
+                if (formExcluir) formExcluir.action = `/pacientes/${id}/excluir`;
+                if (nomeExcluir) nomeExcluir.textContent = nome;
+                if (checkConfirmar) checkConfirmar.checked = false;
+                if (btnConfirmar) btnConfirmar.disabled = true;
+                modalExcluir.showModal();
+            });
+        });
+    }
+
     // 3. MODAL DE NOVA CONSULTA: FECHAR AO CLICAR NO BACKDROP + PREVIEW AO VIVO
     const modalConsulta = document.getElementById('modal-consulta');
     if (!modalConsulta) return;

@@ -370,6 +370,12 @@ tbody tr:hover {
     transform: scale(0.99);
 }
 
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .btn-primary {
     background-color: var(--color-primary);
     color: var(--color-white);

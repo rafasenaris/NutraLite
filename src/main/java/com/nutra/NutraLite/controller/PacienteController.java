@@ -183,4 +183,18 @@ public class PacienteController {
         consultaService.registrarConsulta(id, consulta);
         return "redirect:/pacientes/" + id;
     }
+
+    @PostMapping("/pacientes/{id}/excluir")
+    public String excluirPaciente(@PathVariable Long id, HttpSession session) {
+        Long nutriId = (Long) session.getAttribute("nutriId");
+        if (nutriId == null) {
+            return "redirect:/";
+        }
+        pacienteRepository.findById(id).ifPresent(paciente -> {
+            if (paciente.getNutricionista() != null && paciente.getNutricionista().getId().equals(nutriId)) {
+                pacienteRepository.delete(paciente);
+            }
+        });
+        return "redirect:/nutricionista";
+    }
 }
