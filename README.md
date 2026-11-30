@@ -1,6 +1,6 @@
 # NutraLite — Sistema de Gestão Nutricional Clínica
 
-O **NutraLite** é uma aplicação web desenvolvida para auxiliar nutricionistas no acompanhamento clínico de pacientes, centralizando o cadastro cadastral, a anamnese nutricional, o histórico evolutivo de consultas e o cálculo automatizado de indicadores antropométricos e energéticos (IMC, TMB, GET e distribuição de macronutrientes).
+O **NutraLite** é uma aplicação web desenvolvida para auxiliar nutricionistas no acompanhamento clínico de pacientes, centralizando o cadastro, a anamnese nutricional, o histórico evolutivo de consultas e o cálculo automatizado de indicadores antropométricos e energéticos (IMC, TMB, GET e distribuição de macronutrientes).
 
 ---
 
