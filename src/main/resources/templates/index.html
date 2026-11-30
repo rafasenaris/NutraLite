@@ -1,11 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bem-vindo</title>
+    <title>Nutra - Login</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
 </head>
-<body>
-    <h1>Faça seu login</h1>
+
+<body class="auth-layout">
+    <section class="auth-side" aria-hidden="true"></section>
+
+    <main class="auth-panel">
+        <div class="auth-box">
+            <img src="../static/images/nutra-logo.png" th:src="@{/images/nutra-logo.png}" alt="Logo Nutra" class="logo">
+
+            <form class="form-stack" action="#" method="post">
+                <div>
+                    <label for="login">Login:</label>
+                    <input type="text" id="login" name="login" autocomplete="username" required>
+                </div>
+
+                <div>
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+
+            <p class="text-center text-sm mt-1">
+                Ainda não é cadastrado? <a href="#">Cadastre-se</a>
+            </p>
+
+            <a href="#" class="text-sm mt-2">Esqueci minha senha</a>
+        </div>
+    </main>
 </body>
+
 </html>

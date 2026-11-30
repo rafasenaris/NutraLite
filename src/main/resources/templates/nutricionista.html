@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutraLite - Painel do Nutricionista</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="app-layout">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/nutricionista" class="topbar-logo" aria-label="NutraLite">
+                <img src="../static/images/nutra-logo.png" alt="Logo Nutra">
+            </a>
+
+            <nav class="topbar-nav" aria-label="Navegação principal">
+                <a href="/nutricionista" class="active">Pacientes</a>
+                <a href="/configuracoes">Configurações</a>
+                <a href="/" class="avatar avatar-sm" aria-label="Perfil do nutricionista">N</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h1>Pacientes</h1>
+
+            <div class="action-bar">
+                <form action="/nutricionista" method="get">
+                    <input
+                        type="search"
+                        class="input-field"
+                        name="termoBusca"
+                        placeholder="Buscar paciente por nome ou CPF..."
+                        aria-label="Buscar paciente por nome ou CPF"
+                    >
+                </form>
+
+                <a href="/pacientes/novo" class="btn btn-primary btn-auto">+ Novo Paciente</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Idade</th>
+                            <th>Último Peso (kg)</th>
+                            <th>Último IMC</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

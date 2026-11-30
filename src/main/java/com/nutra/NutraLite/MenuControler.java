@@ -11,9 +11,9 @@ public class MenuControler {
         return "index";
     }
 
-    @GetMapping ("/page1")
-    public String page1(){
-        return "page1";
+    @GetMapping ("/nutricionista")
+    public String nutricionista(){
+        return "nutricionista";
     }
 
 }
