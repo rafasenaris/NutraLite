@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutraLite - Perfil do Paciente</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="app-layout">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="nutricionista.html" class="topbar-logo" aria-label="NutraLite">
+                <img src="../static/images/nutra-logo.png" alt="Logo Nutra">
+            </a>
+
+            <nav class="topbar-nav" aria-label="Navegação principal">
+                <a href="nutricionista.html" class="active">Pacientes</a>
+                <a href="perfil-nutricionista.html">Perfil</a>
+                <a href="index.html" class="avatar avatar-sm" aria-label="Perfil do nutricionista">N</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SEÇÃO 1: DADOS DO PACIENTE -->
+        <section class="card">
+            <div class="action-bar">
+                <h1>Dados do Paciente</h1>
+                <a href="nutricionista.html">← Voltar</a>
+            </div>
+
+            <form class="form-stack" action="perfil-paciente.html" method="get">
+                <div class="grid-2">
+                    <div class="full-span">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div>
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div>
+                        <label for="dataNascimento">Data de Nascimento:</label>
+                        <input type="date" id="dataNascimento" name="dataNascimento" required>
+                    </div>
+
+                    <div>
+                        <label for="cpf">CPF:</label>
+                        <input type="text" id="cpf" name="cpf" required>
+                    </div>
+
+                    <div>
+                        <label for="sexo">Sexo Biológico:</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="MASCULINO">Masculino</option>
+                            <option value="FEMININO">Feminino</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-auto">Salvar Dados</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SEÇÃO 2: ANAMNESE -->
+        <section class="card">
+            <h2>Anamnese</h2>
+
+            <form class="form-stack" action="perfil-paciente.html" method="get">
+                <div>
+                    <label for="alergias">Alergias e Intolerâncias Alimentares:</label>
+                    <textarea id="alergias" name="alergias"></textarea>
+                </div>
+
+                <div>
+                    <label for="historicoDoencas">Histórico de Doenças e Patologias:</label>
+                    <textarea id="historicoDoencas" name="historicoDoencas"></textarea>
+                </div>
+
+                <div>
+                    <label for="habitos">Hábitos de Vida e Rotina:</label>
+                    <textarea id="habitos" name="habitos"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-auto">Atualizar Anamnese</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SEÇÃO 3: HISTÓRICO DE CONSULTAS -->
+        <section class="card">
+            <div class="action-bar">
+                <h2>Histórico de Consultas</h2>
+                <button
+                    type="button"
+                    class="btn btn-primary btn-auto"
+                    onclick="document.getElementById('modal-consulta').showModal()"
+                >
+                    + Realizar Nova Consulta
+                </button>
+            </div>
+        </section>
+
+        <!-- MODAL DE NOVA CONSULTA -->
+        <dialog id="modal-consulta" aria-labelledby="titulo-modal-consulta">
+            <h2 id="titulo-modal-consulta">Realizar Nova Consulta</h2>
+
+            <form class="form-stack" action="perfil-paciente.html" method="get">
+                <div class="grid-2">
+                    <div>
+                        <label for="dataConsulta">Data da Consulta:</label>
+                        <input type="date" id="dataConsulta" name="dataConsulta" required>
+                    </div>
+
+                    <div>
+                        <label for="peso">Peso (kg):</label>
+                        <input type="number" id="peso" name="peso" step="0.01" min="1" placeholder="Ex: 78.50" required>
+                    </div>
+
+                    <div>
+                        <label for="altura">Altura (cm):</label>
+                        <input type="number" id="altura" name="altura" min="50" max="250" placeholder="Ex: 180" required>
+                    </div>
+
+                    <div>
+                        <label for="fatorAtividade">Nível de Atividade Física:</label>
+                        <select id="fatorAtividade" name="fatorAtividade" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="SEDENTARIO">Sedentário</option>
+                            <option value="LEVEMENTE_ATIVO">Levemente Ativo</option>
+                            <option value="MODERADAMENTE_ATIVO">Moderadamente Ativo</option>
+                            <option value="MUITO_ATIVO">Muito Ativo</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="objetivo">Objetivo:</label>
+                        <select id="objetivo" name="objetivo" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="EMAGRECIMENTO">Emagrecimento / Déficit</option>
+                            <option value="MANUTENCAO">Manutenção</option>
+                            <option value="HIPERTROFIA">Hipertrofia / Superávit</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div>
+                        <label for="imc">IMC (kg/m²):</label>
+                        <input type="text" id="imc" name="imc" placeholder="Automático" readonly>
+                    </div>
+
+                    <div>
+                        <label for="tmb">TMB (kcal):</label>
+                        <input type="text" id="tmb" name="tmb" placeholder="Automático" readonly>
+                    </div>
+
+                    <div>
+                        <label for="get">GET Ajustado (kcal):</label>
+                        <input type="text" id="get" name="get" placeholder="Automático" readonly>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div>
+                        <label for="carboidratos">Carboidratos (g):</label>
+                        <input type="text" id="carboidratos" name="carboidratos" placeholder="Automático" readonly>
+                    </div>
+
+                    <div>
+                        <label for="proteinas">Proteínas (g):</label>
+                        <input type="text" id="proteinas" name="proteinas" placeholder="Automático" readonly>
+                    </div>
+
+                    <div>
+                        <label for="gorduras">Gorduras (g):</label>
+                        <input type="text" id="gorduras" name="gorduras" placeholder="Automático" readonly>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="preferenciasAlimentares">Observações e Preferências Alimentares:</label>
+                    <textarea id="preferenciasAlimentares" name="preferenciasAlimentares" placeholder="Preferências, aversões, ajustes do plano alimentar..."></textarea>
+                </div>
+
+                <div>
+                    <label for="planoAlimentar">Plano Alimentar:</label>
+                    <textarea id="planoAlimentar" name="planoAlimentar" placeholder="Descreva as refeições, porções e horários do plano alimentar..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button
+                        type="button"
+                        class="btn btn-secondary btn-auto"
+                        onclick="this.closest('dialog').close()"
+                    >
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-auto">Registrar Consulta</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+
+</html>
