@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Painel do Nutricionista</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body class="app-layout">
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="nutricionista.html" class="topbar-logo" aria-label="NutraLite">
-                <img src="../static/images/nutra-logo.png" alt="Logo Nutra">
+            <a th:href="@{/nutricionista}" class="topbar-logo" aria-label="NutraLite">
+                <img th:src="@{/images/nutra-logo.png}" alt="Logo Nutra">
             </a>
 
             <nav class="topbar-nav" aria-label="Navegação principal">
-                <a href="nutricionista.html" class="active">Pacientes</a>
-                <a href="perfil-nutricionista.html">Perfil</a>
-                <a href="index.html" class="avatar avatar-sm" aria-label="Perfil do nutricionista">N</a>
+                <a th:href="@{/nutricionista}" class="active">Pacientes</a>
+                <a th:href="@{/perfil}">Perfil</a>
+                <a th:href="@{/logout}" class="avatar avatar-sm" aria-label="Sair da conta">N</a>
             </nav>
         </div>
     </header>
@@ -28,16 +28,17 @@
             <h1>Pacientes</h1>
 
             <div class="action-bar">
-                <form action="nutricionista.html" method="get">
+                <form th:action="@{/nutricionista}" method="get">
                     <input
                         type="search"
                         name="termoBusca"
+                        th:value="${termoBusca}"
                         placeholder="Buscar paciente por nome ou CPF..."
                         aria-label="Buscar paciente por nome ou CPF"
                     >
                 </form>
 
-                <a href="novo-paciente.html" class="btn btn-primary btn-auto">+ Novo Paciente</a>
+                <a th:href="@{/pacientes/novo}" class="btn btn-primary btn-auto">+ Novo Paciente</a>
             </div>
 
             <div class="table-wrapper">
@@ -52,6 +53,18 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <tr th:if="${#lists.isEmpty(pacientes)}">
+                            <td colspan="5" class="text-center">Nenhum paciente cadastrado ainda.</td>
+                        </tr>
+                        <tr th:each="p : ${pacientes}">
+                            <td th:text="${p.nome}"></td>
+                            <td th:text="${p.idade}"></td>
+                            <td th:text="${p.ultimoPeso}"></td>
+                            <td th:text="${p.ultimoImc}"></td>
+                            <td>
+                                <a th:href="@{/pacientes/{id}(id=${p.id})}" class="btn btn-primary btn-auto">Ver Perfil</a>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

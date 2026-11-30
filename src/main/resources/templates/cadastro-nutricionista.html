@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Cadastro de Nutricionista</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body class="auth-layout">
@@ -13,9 +13,11 @@
 
     <main class="auth-panel">
         <div class="auth-box">
-            <img src="../static/images/nutra-logo.png" alt="Logo Nutra" class="logo">
+            <img th:src="@{/images/nutra-logo.png}" alt="Logo Nutra" class="logo">
 
-            <form class="form-stack" action="index.html" method="get">
+            <p th:if="${erro}" th:text="${erro}" class="text-center text-sm" style="color: var(--color-danger); margin-bottom: 12px;"></p>
+
+            <form class="form-stack" th:action="@{/cadastro}" method="post">
                 <div>
                     <label for="nome">Nome Completo:</label>
                     <input type="text" id="nome" name="nome" autocomplete="name" required>
@@ -40,7 +42,7 @@
             </form>
 
             <p class="text-center text-sm mt-1">
-                Já possui conta? <a href="index.html">Fazer login</a>
+                Já possui conta? <a th:href="@{/}">Fazer login</a>
             </p>
         </div>
     </main>

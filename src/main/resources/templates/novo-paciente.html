@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Novo Paciente</title>
-    <link rel="stylesheet" href="../static/css/style.css">
-    <script src="../static/js/main.js" defer></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/main.js}" defer></script>
 </head>
 
 <body class="app-layout">
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="nutricionista.html" class="topbar-logo" aria-label="NutraLite">
-                <img src="../static/images/nutra-logo.png" alt="Logo Nutra">
+            <a th:href="@{/nutricionista}" class="topbar-logo" aria-label="NutraLite">
+                <img th:src="@{/images/nutra-logo.png}" alt="Logo Nutra">
             </a>
 
             <nav class="topbar-nav" aria-label="Navegação principal">
-                <a href="nutricionista.html" class="active">Pacientes</a>
-                <a href="perfil-nutricionista.html">Perfil</a>
-                <a href="index.html" class="avatar avatar-sm" aria-label="Perfil do nutricionista">N</a>
+                <a th:href="@{/nutricionista}" class="active">Pacientes</a>
+                <a th:href="@{/perfil}">Perfil</a>
+                <a th:href="@{/logout}" class="avatar avatar-sm" aria-label="Sair da conta">N</a>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <form class="form-stack" action="perfil-paciente.html" method="get">
+        <form class="form-stack" th:action="@{/pacientes/novo}" method="post">
             <section class="card">
                 <div class="action-bar">
                     <h1>Novo Paciente</h1>
-                    <a href="nutricionista.html">← Voltar</a>
+                    <a th:href="@{/nutricionista}">← Voltar</a>
                 </div>
 
                 <div class="grid-2">
@@ -86,7 +86,7 @@
             </section>
 
             <div class="form-actions">
-                <a href="nutricionista.html" class="btn btn-secondary btn-auto">Cancelar</a>
+                <a th:href="@{/nutricionista}" class="btn btn-secondary btn-auto">Cancelar</a>
                 <button type="submit" class="btn btn-primary btn-auto">Cadastrar Paciente</button>
             </div>
         </form>

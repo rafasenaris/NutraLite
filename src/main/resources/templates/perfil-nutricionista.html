@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Meu Perfil</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body class="app-layout">
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="nutricionista.html" class="topbar-logo" aria-label="NutraLite">
-                <img src="../static/images/nutra-logo.png" alt="Logo Nutra">
+            <a th:href="@{/nutricionista}" class="topbar-logo" aria-label="NutraLite">
+                <img th:src="@{/images/nutra-logo.png}" alt="Logo Nutra">
             </a>
 
             <nav class="topbar-nav" aria-label="Navegação principal">
-                <a href="nutricionista.html">Pacientes</a>
-                <a href="perfil-nutricionista.html" class="active">Perfil</a>
-                <a href="index.html" class="avatar avatar-sm" aria-label="Sair da conta">N</a>
+                <a th:href="@{/nutricionista}">Pacientes</a>
+                <a th:href="@{/perfil}" class="active">Perfil</a>
+                <a th:href="@{/logout}" class="avatar avatar-sm" aria-label="Sair da conta">N</a>
             </nav>
         </div>
     </header>
@@ -28,24 +28,24 @@
         <section class="card">
             <div class="action-bar">
                 <h1>Meu Perfil</h1>
-                <a href="nutricionista.html">← Voltar</a>
+                <a th:href="@{/nutricionista}">← Voltar</a>
             </div>
 
-            <form class="form-stack" action="perfil-nutricionista.html" method="get">
+            <form class="form-stack" th:action="@{/perfil}" method="post">
                 <div class="grid-2">
                     <div>
                         <label for="nome">Nome Completo:</label>
-                        <input type="text" id="nome" name="nome" autocomplete="name" required>
+                        <input type="text" id="nome" name="nome" th:value="${nutricionista.nome}" autocomplete="name" required>
                     </div>
 
                     <div>
                         <label for="crn">CRN:</label>
-                        <input type="text" id="crn" name="crn" required>
+                        <input type="text" id="crn" name="crn" th:value="${nutricionista.crn}" required>
                     </div>
 
                     <div class="full-span">
                         <label for="email">E-mail:</label>
-                        <input type="email" id="email" name="email" autocomplete="email" required>
+                        <input type="email" id="email" name="email" th:value="${nutricionista.email}" autocomplete="email" required>
                     </div>
                 </div>
 
@@ -59,7 +59,7 @@
         <section class="card">
             <h2>Alterar Senha</h2>
 
-            <form class="form-stack" action="perfil-nutricionista.html" method="get">
+            <form class="form-stack" th:action="@{/perfil/senha}" method="post">
                 <div class="grid-2">
                     <div class="full-span">
                         <label for="senhaAtual">Senha Atual:</label>
@@ -84,7 +84,7 @@
         </section>
 
         <div class="form-actions">
-            <a href="index.html" class="btn btn-danger btn-auto">Sair da Conta</a>
+            <a th:href="@{/logout}" class="btn btn-danger btn-auto">Sair da Conta</a>
         </div>
     </main>
 </body>

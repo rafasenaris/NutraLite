@@ -10,6 +10,10 @@ spring:
     password: ${DB_PASS:sua_senha_local}
     driver-class-name: org.postgresql.Driver
     
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
   sql:
     init:
       mode: always
