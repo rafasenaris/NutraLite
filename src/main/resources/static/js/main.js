@@ -19,7 +19,30 @@
         });
     });
 
-    // 2. MODAL DE NOVA CONSULTA: FECHAR AO CLICAR NO BACKDROP + PREVIEW AO VIVO
+    // 2. FILTRO EM TEMPO REAL NA LISTA DE PACIENTES (NOME OU CPF)
+    const campoBusca = document.querySelector('input[name="termoBusca"]');
+    if (campoBusca) {
+        const linhasPacientes = Array.from(document.querySelectorAll('tbody tr[data-cpf]'));
+        campoBusca.addEventListener('input', (event) => {
+            const termo = event.target.value.trim().toLowerCase();
+            const termoDigitos = termo.replace(/\D/g, '');
+
+            linhasPacientes.forEach((linha) => {
+                const nome = (linha.cells[0]?.textContent || '').toLowerCase();
+                const cpf = (linha.dataset.cpf || '').toLowerCase();
+                const cpfDigitos = cpf.replace(/\D/g, '');
+
+                const combinaNome = nome.includes(termo);
+                const combinaCpf =
+                    cpf.includes(termo) ||
+                    (termoDigitos.length > 0 && cpfDigitos.includes(termoDigitos));
+
+                linha.style.display = !termo || combinaNome || combinaCpf ? '' : 'none';
+            });
+        });
+    }
+
+    // 3. MODAL DE NOVA CONSULTA: FECHAR AO CLICAR NO BACKDROP + PREVIEW AO VIVO
     const modalConsulta = document.getElementById('modal-consulta');
     if (!modalConsulta) return;
 

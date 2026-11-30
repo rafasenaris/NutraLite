@@ -38,7 +38,7 @@ public class PacienteController {
         this.consultaService = consultaService;
     }
 
-    public record PacienteResumo(Long id, String nome, String idade, String ultimoPeso, String ultimoImc) {}
+    public record PacienteResumo(Long id, String nome, String cpf, String idade, String ultimoPeso, String ultimoImc) {}
 
     @GetMapping("/nutricionista")
     public String listarPacientes(@RequestParam(required = false) String termoBusca,
@@ -71,7 +71,7 @@ public class PacienteController {
                     ultimoImc = String.format("%.1f", ultima.getImc());
                 }
             }
-            return new PacienteResumo(p.getId(), p.getNome(), idade, ultimoPeso, ultimoImc);
+            return new PacienteResumo(p.getId(), p.getNome(), p.getCpf() != null ? p.getCpf() : "", idade, ultimoPeso, ultimoImc);
         }).toList();
 
         model.addAttribute("pacientes", resumos);

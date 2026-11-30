@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Painel do Nutricionista</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/main.js(v=3)}" defer></script>
 </head>
 
 <body class="app-layout">
@@ -56,7 +57,7 @@
                         <tr th:if="${#lists.isEmpty(pacientes)}">
                             <td colspan="5" class="text-center">Nenhum paciente cadastrado ainda.</td>
                         </tr>
-                        <tr th:each="p : ${pacientes}">
+                        <tr th:each="p : ${pacientes}" th:data-cpf="${p.cpf}">
                             <td th:text="${p.nome}"></td>
                             <td th:text="${p.idade}"></td>
                             <td th:text="${p.ultimoPeso}"></td>
