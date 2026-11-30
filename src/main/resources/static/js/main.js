@@ -45,12 +45,12 @@
         document.querySelector('[name="sexo"]');
     const campoDataNascimento = document.querySelector('[name="dataNascimento"]');
 
-    const outImc = modalConsulta.querySelector('[name="imc"]');
-    const outTmb = modalConsulta.querySelector('[name="tmb"]');
-    const outGet = modalConsulta.querySelector('[name="get"]');
-    const outCarbo = modalConsulta.querySelector('[name="carboidratos"]');
-    const outProt = modalConsulta.querySelector('[name="proteinas"]');
-    const outGord = modalConsulta.querySelector('[name="gorduras"]');
+    const outImc = modalConsulta.querySelector('#imc');
+    const outTmb = modalConsulta.querySelector('#tmb');
+    const outGet = modalConsulta.querySelector('#get');
+    const outCarbo = modalConsulta.querySelector('#carboidratos');
+    const outProt = modalConsulta.querySelector('#proteinas');
+    const outGord = modalConsulta.querySelector('#gorduras');
 
     const FATORES_ATIVIDADE = {
         SEDENTARIO: 1.2,
