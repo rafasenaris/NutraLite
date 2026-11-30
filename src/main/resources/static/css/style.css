@@ -559,3 +559,73 @@ details[open] summary::after {
         width: 100%;
     }
 }
+
+/* 7. IMPRESSÃO / PDF DE CONSULTA */
+.print-header {
+    display: none;
+}
+
+@media print {
+    body,
+    .app-layout {
+        background-color: var(--color-white);
+        min-height: auto;
+    }
+
+    .topbar,
+    .no-print,
+    dialog,
+    .container > .card:not(.print-section),
+    .print-section > .action-bar,
+    .print-section > details:not(.print-target) {
+        display: none !important;
+    }
+
+    .container,
+    .print-section {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+        background-color: var(--color-white);
+        border-radius: 0;
+    }
+
+    .print-target {
+        border: none;
+        padding: 0;
+        background-color: var(--color-white);
+    }
+
+    .print-target > summary {
+        display: none;
+    }
+
+    .print-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--color-primary);
+    }
+
+    .print-header img {
+        height: 44px;
+        width: auto;
+    }
+
+    .print-header div {
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+    }
+
+    .print-header strong {
+        font-size: 1.15rem;
+    }
+
+    .print-header span {
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+    }
+}

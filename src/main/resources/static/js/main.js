@@ -77,6 +77,30 @@
         });
     }
 
+    // 2.2. IMPRESSÃO / PDF DE CONSULTA INDIVIDUAL
+    document.querySelectorAll('[data-imprimir-consulta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const cardConsulta = btn.closest('details');
+            const secao = btn.closest('section.card');
+            if (!cardConsulta || !secao) return;
+
+            cardConsulta.open = true;
+            document.querySelectorAll('.print-target').forEach((el) => el.classList.remove('print-target'));
+            document.querySelectorAll('.print-section').forEach((el) => el.classList.remove('print-section'));
+
+            cardConsulta.classList.add('print-target');
+            secao.classList.add('print-section');
+
+            const limparImpressao = () => {
+                cardConsulta.classList.remove('print-target');
+                secao.classList.remove('print-section');
+            };
+
+            window.addEventListener('afterprint', limparImpressao, { once: true });
+            window.print();
+        });
+    });
+
     // 3. MODAL DE NOVA CONSULTA: FECHAR AO CLICAR NO BACKDROP + PREVIEW AO VIVO
     const modalConsulta = document.getElementById('modal-consulta');
     if (!modalConsulta) return;
