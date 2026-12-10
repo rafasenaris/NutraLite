@@ -217,7 +217,475 @@
         if (outProt) outProt.value = proteinas;
         if (outGord) outGord.value = gorduras;
         if (outCarbo) outCarbo.value = carboidratos;
+
+        atualizarResumoPlano();
     };
+
+    // 4. MONTADOR INTERATIVO DE PLANO ALIMENTAR (BASE TACO)
+    const BASE_ALIMENTOS_TACO = [
+        { id: 1, nome: 'Arroz branco cozido', categoria: 'Cereais', kcal100g: 128, prot100g: 2.5, carb100g: 28.1, gord100g: 0.2, nomeUnidade: 'colher de sopa (25g)', pesoUnidadeG: 25 },
+        { id: 2, nome: 'Arroz integral cozido', categoria: 'Cereais', kcal100g: 124, prot100g: 2.6, carb100g: 25.8, gord100g: 1.0, nomeUnidade: 'colher de sopa (25g)', pesoUnidadeG: 25 },
+        { id: 3, nome: 'Feijão carioca cozido', categoria: 'Leguminosas', kcal100g: 76, prot100g: 4.8, carb100g: 13.6, gord100g: 0.5, nomeUnidade: 'concha média (80g)', pesoUnidadeG: 80 },
+        { id: 4, nome: 'Peito de frango grelhado', categoria: 'Carnes', kcal100g: 159, prot100g: 32.0, carb100g: 0.0, gord100g: 2.5, nomeUnidade: 'filé médio (120g)', pesoUnidadeG: 120 },
+        { id: 5, nome: 'Ovo de galinha cozido', categoria: 'Ovos', kcal100g: 146, prot100g: 13.3, carb100g: 0.6, gord100g: 9.5, nomeUnidade: 'unidade (50g)', pesoUnidadeG: 50 },
+        { id: 6, nome: 'Patinho moído grelhado', categoria: 'Carnes', kcal100g: 219, prot100g: 35.9, carb100g: 0.0, gord100g: 7.3, nomeUnidade: 'colher de sopa (30g)', pesoUnidadeG: 30 },
+        { id: 7, nome: 'Filé de tilápia grelhado', categoria: 'Pescados', kcal100g: 128, prot100g: 26.2, carb100g: 0.0, gord100g: 2.7, nomeUnidade: 'filé médio (120g)', pesoUnidadeG: 120 },
+        { id: 8, nome: 'Aveia em flocos', categoria: 'Cereais', kcal100g: 394, prot100g: 13.9, carb100g: 66.6, gord100g: 8.5, nomeUnidade: 'colher de sopa (15g)', pesoUnidadeG: 15 },
+        { id: 9, nome: 'Banana prata', categoria: 'Frutas', kcal100g: 98, prot100g: 1.3, carb100g: 26.0, gord100g: 0.1, nomeUnidade: 'unidade média (70g)', pesoUnidadeG: 70 },
+        { id: 10, nome: 'Maçã fuji com casca', categoria: 'Frutas', kcal100g: 56, prot100g: 0.3, carb100g: 15.2, gord100g: 0.0, nomeUnidade: 'unidade média (130g)', pesoUnidadeG: 130 },
+        { id: 11, nome: 'Pão de forma integral', categoria: 'Panificados', kcal100g: 253, prot100g: 9.4, carb100g: 49.9, gord100g: 3.7, nomeUnidade: 'fatia (25g)', pesoUnidadeG: 25 },
+        { id: 12, nome: 'Leite desnatado', categoria: 'Laticínios', kcal100g: 35, prot100g: 3.4, carb100g: 4.9, gord100g: 0.2, nomeUnidade: 'copo (200g)', pesoUnidadeG: 200 },
+        { id: 13, nome: 'Iogurte natural integral', categoria: 'Laticínios', kcal100g: 51, prot100g: 4.1, carb100g: 1.9, gord100g: 3.0, nomeUnidade: 'pote (170g)', pesoUnidadeG: 170 },
+        { id: 14, nome: 'Azeite de oliva extra virgem', categoria: 'Óleos e Gorduras', kcal100g: 884, prot100g: 0.0, carb100g: 0.0, gord100g: 100.0, nomeUnidade: 'colher de sopa (13g)', pesoUnidadeG: 13 },
+        { id: 15, nome: 'Batata-doce cozida', categoria: 'Tubérculos', kcal100g: 77, prot100g: 0.6, carb100g: 18.4, gord100g: 0.1, nomeUnidade: 'porção média (100g)', pesoUnidadeG: 100 },
+        { id: 16, nome: 'Whey Protein concentrado', categoria: 'Suplementos', kcal100g: 400, prot100g: 80.0, carb100g: 8.0, gord100g: 5.5, nomeUnidade: 'scoop (30g)', pesoUnidadeG: 30 },
+        { id: 17, nome: 'Pasta de amendoim integral', categoria: 'Oleaginosas', kcal100g: 588, prot100g: 25.0, carb100g: 20.0, gord100g: 50.0, nomeUnidade: 'colher de sopa (15g)', pesoUnidadeG: 15 },
+        { id: 18, nome: 'Brócolis cozido', categoria: 'Hortaliças', kcal100g: 25, prot100g: 2.1, carb100g: 4.4, gord100g: 0.5, nomeUnidade: 'xícara (80g)', pesoUnidadeG: 80 },
+        { id: 19, nome: 'Queijo minas frescal', categoria: 'Laticínios', kcal100g: 264, prot100g: 17.4, carb100g: 3.2, gord100g: 20.2, nomeUnidade: 'fatia média (30g)', pesoUnidadeG: 30 },
+        { id: 20, nome: 'Tapioca (goma hidratada)', categoria: 'Cereais', kcal100g: 240, prot100g: 0.0, carb100g: 60.0, gord100g: 0.0, nomeUnidade: 'colher de sopa (20g)', pesoUnidadeG: 20 },
+    ];
+
+    const SUGESTOES_REFEICAO = [
+        'Refeição 1 — Café da Manhã (07:30)',
+        'Refeição 2 — Lanche da Manhã (10:00)',
+        'Refeição 3 — Almoço (12:30)',
+        'Refeição 4 — Lanche da Tarde (16:00)',
+        'Refeição 5 — Jantar (19:30)',
+        'Refeição 6 — Ceia (22:00)',
+    ];
+
+    // Função isolada para futura troca por fetch('/api/alimentos?q=' + encodeURIComponent(termo))
+    const buscarAlimentos = (termo) => {
+        const normalizado = (termo || '').trim().toLowerCase();
+        if (!normalizado) return BASE_ALIMENTOS_TACO.slice(0, 8);
+        return BASE_ALIMENTOS_TACO.filter(
+            (a) =>
+                a.nome.toLowerCase().includes(normalizado) ||
+                a.categoria.toLowerCase().includes(normalizado)
+        );
+    };
+
+    const btnTogglePlano = document.getElementById('btn-toggle-plano');
+    const construtorPlano = document.getElementById('construtor-plano-alimentar');
+    const listaRefeicoesEl = document.getElementById('lista-refeicoes');
+    const btnAdicionarRefeicao = document.getElementById('btn-adicionar-refeicao');
+    const campoPlanoHidden = document.getElementById('planoAlimentar');
+    const formConsulta = modalConsulta.querySelector('form');
+
+    const refeicoes = [];
+    let proximoIdRefeicao = 1;
+
+    const calcularMacrosItem = (alimento, pesoGramas) => {
+        const fator = pesoGramas / 100;
+        return {
+            kcal: Math.round(alimento.kcal100g * fator),
+            prot: Number((alimento.prot100g * fator).toFixed(1)),
+            carb: Number((alimento.carb100g * fator).toFixed(1)),
+            gord: Number((alimento.gord100g * fator).toFixed(1)),
+        };
+    };
+
+    const atualizarBarra = (elTexto, elBarra, prescrito, meta, unidade) => {
+        if (!elTexto || !elBarra) return;
+        const prescritoFmt = Math.round(prescrito);
+        if (meta > 0) {
+            elTexto.textContent = `${prescritoFmt} / ${meta} ${unidade}`;
+            const pct = Math.min(100, Math.round((prescrito / meta) * 100));
+            elBarra.style.width = `${pct}%`;
+            elBarra.classList.toggle('is-over', prescrito > meta * 1.05);
+        } else {
+            elTexto.textContent = `${prescritoFmt} / — ${unidade}`;
+            elBarra.style.width = '0%';
+            elBarra.classList.remove('is-over');
+        }
+    };
+
+    const serializarPlanoAlimentar = () => {
+        if (!campoPlanoHidden) return;
+        const refeicoesComItens = refeicoes.filter((r) => r.itens.length > 0);
+        if (refeicoesComItens.length === 0) {
+            campoPlanoHidden.value = '';
+            return;
+        }
+
+        let totalKcal = 0;
+        let totalProt = 0;
+        let totalCarb = 0;
+        let totalGord = 0;
+
+        const blocos = refeicoesComItens.map((ref, idx) => {
+            const titulo = ref.titulo.trim() || `Refeição ${idx + 1}`;
+            let subKcal = 0;
+            let subProt = 0;
+            let subCarb = 0;
+            let subGord = 0;
+
+            const linhas = ref.itens.map((item) => {
+                subKcal += item.kcal;
+                subProt += item.prot;
+                subCarb += item.carb;
+                subGord += item.gord;
+                const qtdTexto =
+                    item.modo === 'unidade'
+                        ? `${item.quantidade} × ${item.nomeUnidade} (${item.pesoGramas}g)`
+                        : `${item.pesoGramas}g`;
+                return `  • ${item.nome} — ${qtdTexto} (${item.kcal} kcal | P: ${item.prot}g | C: ${item.carb}g | G: ${item.gord}g)`;
+            });
+
+            totalKcal += subKcal;
+            totalProt += subProt;
+            totalCarb += subCarb;
+            totalGord += subGord;
+
+            return [
+                `${titulo}`,
+                ...linhas,
+                `  Subtotal: ${Math.round(subKcal)} kcal | P: ${subProt.toFixed(1)}g | C: ${subCarb.toFixed(1)}g | G: ${subGord.toFixed(1)}g`,
+            ].join('\n');
+        });
+
+        blocos.push(
+            `TOTAL DIÁRIO PRESCRITO: ${Math.round(totalKcal)} kcal | Proteínas: ${totalProt.toFixed(1)}g | Carboidratos: ${totalCarb.toFixed(1)}g | Gorduras: ${totalGord.toFixed(1)}g`
+        );
+
+        campoPlanoHidden.value = blocos.join('\n\n');
+    };
+
+    function atualizarResumoPlano() {
+        let totalKcal = 0;
+        let totalProt = 0;
+        let totalCarb = 0;
+        let totalGord = 0;
+
+        refeicoes.forEach((r) => {
+            r.itens.forEach((item) => {
+                totalKcal += item.kcal;
+                totalProt += item.prot;
+                totalCarb += item.carb;
+                totalGord += item.gord;
+            });
+        });
+
+        const metaGet = parseFloat(outGet?.value) || 0;
+        const metaProt = parseFloat(outProt?.value) || 0;
+        const metaCarb = parseFloat(outCarbo?.value) || 0;
+        const metaGord = parseFloat(outGord?.value) || 0;
+
+        atualizarBarra(
+            document.getElementById('resumo-kcal'),
+            document.getElementById('barra-kcal'),
+            totalKcal,
+            metaGet,
+            'kcal'
+        );
+        atualizarBarra(
+            document.getElementById('resumo-prot'),
+            document.getElementById('barra-prot'),
+            totalProt,
+            metaProt,
+            'g'
+        );
+        atualizarBarra(
+            document.getElementById('resumo-carb'),
+            document.getElementById('barra-carb'),
+            totalCarb,
+            metaCarb,
+            'g'
+        );
+        atualizarBarra(
+            document.getElementById('resumo-gord'),
+            document.getElementById('barra-gord'),
+            totalGord,
+            metaGord,
+            'g'
+        );
+
+        serializarPlanoAlimentar();
+    }
+
+    const renderizarRefeicoes = () => {
+        if (!listaRefeicoesEl) return;
+        listaRefeicoesEl.innerHTML = '';
+
+        refeicoes.forEach((ref, index) => {
+            const card = document.createElement('div');
+            card.className = 'refeicao-card';
+
+            let alimentoSelecionado = null;
+
+            const placeholder =
+                SUGESTOES_REFEICAO[index] || `Refeição ${index + 1} — Horário`;
+
+            card.innerHTML = `
+                <div class="refeicao-header">
+                    <input type="text" class="refeicao-titulo" value="${ref.titulo.replace(/"/g, '&quot;')}" placeholder="${placeholder}" aria-label="Nome e horário da refeição">
+                    <button type="button" class="btn btn-icon-danger btn-remover-refeicao" title="Remover refeição" aria-label="Remover refeição">×</button>
+                </div>
+
+                <div class="alimento-adder">
+                    <div class="autocomplete-box">
+                        <label>Alimento (TACO):</label>
+                        <input type="text" class="busca-alimento" placeholder="Digite para buscar (ex: frango, arroz, ovo)..." autocomplete="off">
+                        <ul class="autocomplete-list" hidden></ul>
+                    </div>
+
+                    <div>
+                        <label>Modo:</label>
+                        <select class="modo-medida">
+                            <option value="peso">Peso (g)</option>
+                            <option value="unidade">Quantidade (unid.)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="label-qtd">Gramas (g):</label>
+                        <input type="number" class="valor-qtd" min="0.1" step="any" value="100">
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-auto btn-add-alimento">+ Adicionar</button>
+                </div>
+
+                <div class="alimento-preview">Selecione um alimento para visualizar os nutrientes da porção.</div>
+
+                <div class="table-wrapper">
+                    <table class="refeicao-tabela">
+                        <thead>
+                            <tr>
+                                <th>Alimento</th>
+                                <th>Porção</th>
+                                <th>Kcal</th>
+                                <th>P (g)</th>
+                                <th>C (g)</th>
+                                <th>G (g)</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="refeicao-subtotal"></div>
+            `;
+
+            const inputTitulo = card.querySelector('.refeicao-titulo');
+            const btnRemoverRef = card.querySelector('.btn-remover-refeicao');
+            const inputBusca = card.querySelector('.busca-alimento');
+            const listaAuto = card.querySelector('.autocomplete-list');
+            const selectModo = card.querySelector('.modo-medida');
+            const labelQtd = card.querySelector('.label-qtd');
+            const inputQtd = card.querySelector('.valor-qtd');
+            const btnAdd = card.querySelector('.btn-add-alimento');
+            const previewEl = card.querySelector('.alimento-preview');
+            const tbody = card.querySelector('tbody');
+            const subtotalEl = card.querySelector('.refeicao-subtotal');
+
+            inputTitulo.addEventListener('input', () => {
+                ref.titulo = inputTitulo.value;
+                serializarPlanoAlimentar();
+            });
+
+            btnRemoverRef.addEventListener('click', () => {
+                const idx = refeicoes.findIndex((r) => r.id === ref.id);
+                if (idx !== -1) {
+                    refeicoes.splice(idx, 1);
+                    renderizarRefeicoes();
+                    atualizarResumoPlano();
+                }
+            });
+
+            const calcularPesoAtual = () => {
+                const valor = parseFloat(inputQtd.value);
+                if (!(valor > 0) || !alimentoSelecionado) return 0;
+                if (selectModo.value === 'unidade') {
+                    const pesoUnid = alimentoSelecionado.pesoUnidadeG || 100;
+                    return Math.round(valor * pesoUnid);
+                }
+                return Math.round(valor);
+            };
+
+            const atualizarPreview = () => {
+                if (!alimentoSelecionado) {
+                    previewEl.textContent = 'Selecione um alimento para visualizar os nutrientes da porção.';
+                    return;
+                }
+                const pesoG = calcularPesoAtual();
+                if (!(pesoG > 0)) {
+                    previewEl.textContent = 'Informe uma quantidade válida.';
+                    return;
+                }
+                const macros = calcularMacrosItem(alimentoSelecionado, pesoG);
+                const infoUnid =
+                    selectModo.value === 'unidade'
+                        ? ` (${inputQtd.value} × ${alimentoSelecionado.nomeUnidade || '100g'} = ${pesoG} g)`
+                        : ` (${pesoG} g)`;
+                previewEl.innerHTML = `
+                    <span><strong>${alimentoSelecionado.nome}</strong>${infoUnid}</span>
+                    <span><strong>${macros.kcal} kcal</strong> · P: <strong>${macros.prot}g</strong> · C: <strong>${macros.carb}g</strong> · G: <strong>${macros.gord}g</strong></span>
+                `;
+            };
+
+            const mostrarSugestoes = (termo) => {
+                const resultados = buscarAlimentos(termo);
+                listaAuto.innerHTML = '';
+                if (resultados.length === 0) {
+                    listaAuto.hidden = true;
+                    return;
+                }
+                resultados.forEach((alimento) => {
+                    const li = document.createElement('li');
+                    li.className = 'autocomplete-item';
+                    li.innerHTML = `
+                        <strong>${alimento.nome}</strong>
+                        <small>100g: ${alimento.kcal100g} kcal · P ${alimento.prot100g}g · C ${alimento.carb100g}g · G ${alimento.gord100g}g</small>
+                    `;
+                    li.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        alimentoSelecionado = alimento;
+                        inputBusca.value = alimento.nome;
+                        listaAuto.hidden = true;
+                        atualizarPreview();
+                    });
+                    listaAuto.appendChild(li);
+                });
+                listaAuto.hidden = false;
+            };
+
+            inputBusca.addEventListener('focus', () => mostrarSugestoes(inputBusca.value));
+            inputBusca.addEventListener('input', () => {
+                alimentoSelecionado = null;
+                mostrarSugestoes(inputBusca.value);
+                atualizarPreview();
+            });
+            inputBusca.addEventListener('blur', () => {
+                setTimeout(() => {
+                    listaAuto.hidden = true;
+                }, 150);
+            });
+
+            selectModo.addEventListener('change', () => {
+                if (selectModo.value === 'unidade') {
+                    labelQtd.textContent = 'Quantidade:';
+                    inputQtd.value = '1';
+                } else {
+                    labelQtd.textContent = 'Gramas (g):';
+                    inputQtd.value = '100';
+                }
+                atualizarPreview();
+            });
+
+            inputQtd.addEventListener('input', atualizarPreview);
+
+            const renderizarItens = () => {
+                tbody.innerHTML = '';
+                let subKcal = 0;
+                let subProt = 0;
+                let subCarb = 0;
+                let subGord = 0;
+
+                if (ref.itens.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center">Nenhum alimento adicionado nesta refeição.</td></tr>';
+                } else {
+                    ref.itens.forEach((item, itemIdx) => {
+                        subKcal += item.kcal;
+                        subProt += item.prot;
+                        subCarb += item.carb;
+                        subGord += item.gord;
+
+                        const porcao =
+                            item.modo === 'unidade'
+                                ? `${item.quantidade} unid. (${item.pesoGramas}g)`
+                                : `${item.pesoGramas}g`;
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${item.nome}</td>
+                            <td>${porcao}</td>
+                            <td>${item.kcal}</td>
+                            <td>${item.prot}</td>
+                            <td>${item.carb}</td>
+                            <td>${item.gord}</td>
+                            <td><button type="button" class="btn btn-icon-danger btn-remover-item" aria-label="Remover alimento">×</button></td>
+                        `;
+                        tr.querySelector('.btn-remover-item').addEventListener('click', () => {
+                            ref.itens.splice(itemIdx, 1);
+                            renderizarItens();
+                            atualizarResumoPlano();
+                        });
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                subtotalEl.innerHTML = `
+                    <span>Subtotal: <strong>${Math.round(subKcal)} kcal</strong></span>
+                    <span>P: <strong>${subProt.toFixed(1)} g</strong></span>
+                    <span>C: <strong>${subCarb.toFixed(1)} g</strong></span>
+                    <span>G: <strong>${subGord.toFixed(1)} g</strong></span>
+                `;
+            };
+
+            btnAdd.addEventListener('click', () => {
+                if (!alimentoSelecionado) {
+                    inputBusca.focus();
+                    return;
+                }
+                const pesoGramas = calcularPesoAtual();
+                if (!(pesoGramas > 0)) {
+                    inputQtd.focus();
+                    return;
+                }
+                const macros = calcularMacrosItem(alimentoSelecionado, pesoGramas);
+                ref.itens.push({
+                    nome: alimentoSelecionado.nome,
+                    modo: selectModo.value,
+                    quantidade: parseFloat(inputQtd.value),
+                    nomeUnidade: alimentoSelecionado.nomeUnidade || 'porção (100g)',
+                    pesoGramas,
+                    ...macros,
+                });
+
+                alimentoSelecionado = null;
+                inputBusca.value = '';
+                inputQtd.value = selectModo.value === 'unidade' ? '1' : '100';
+                atualizarPreview();
+                renderizarItens();
+                atualizarResumoPlano();
+            });
+
+            renderizarItens();
+            listaRefeicoesEl.appendChild(card);
+        });
+    };
+
+    const adicionarNovaRefeicao = () => {
+        const idx = refeicoes.length;
+        refeicoes.push({
+            id: proximoIdRefeicao++,
+            titulo: SUGESTOES_REFEICAO[idx] || `Refeição ${idx + 1}`,
+            itens: [],
+        });
+        renderizarRefeicoes();
+        atualizarResumoPlano();
+    };
+
+    if (btnTogglePlano && construtorPlano) {
+        btnTogglePlano.addEventListener('click', () => {
+            const abrindo = construtorPlano.hidden;
+            construtorPlano.hidden = !abrindo;
+            btnTogglePlano.textContent = abrindo
+                ? 'Recolher Plano Alimentar'
+                : '+ Novo Plano Alimentar';
+            if (abrindo && refeicoes.length === 0) {
+                adicionarNovaRefeicao();
+            }
+            atualizarResumoPlano();
+        });
+    }
+
+    btnAdicionarRefeicao?.addEventListener('click', adicionarNovaRefeicao);
+
+    formConsulta?.addEventListener('submit', () => {
+        serializarPlanoAlimentar();
+    });
 
     [
         campoPeso,

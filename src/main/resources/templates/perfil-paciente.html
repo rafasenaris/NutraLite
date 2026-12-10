@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutraLite - Perfil do Paciente</title>
-    <link rel="stylesheet" th:href="@{/css/style.css(v=3)}">
-    <script th:src="@{/js/main.js(v=5)}" defer></script>
+    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+    <script th:src="@{/js/main.js(v=6)}" defer></script>
 </head>
 
 <body class="app-layout">
@@ -178,7 +178,7 @@
                     <div class="meta-item full-span"
                         th:if="${c.planoAlimentar != null and !c.planoAlimentar.isEmpty()}">
                         <span>Plano Alimentar</span>
-                        <p th:text="${c.planoAlimentar}"></p>
+                        <p th:text="${c.planoAlimentar}" style="white-space: pre-line;"></p>
                     </div>
                 </div>
 
@@ -279,10 +279,67 @@
                         placeholder="Preferências, aversões, ajustes do plano alimentar..."></textarea>
                 </div>
 
-                <div>
-                    <label for="planoAlimentar">Plano Alimentar:</label>
-                    <textarea id="planoAlimentar" name="planoAlimentar"
-                        placeholder="Descreva as refeições, porções e horários do plano alimentar..."></textarea>
+                <div class="plano-section">
+                    <div class="action-bar">
+                        <h3>Plano Alimentar</h3>
+                        <button type="button" id="btn-toggle-plano" class="btn btn-secondary btn-auto">
+                            + Novo Plano Alimentar
+                        </button>
+                    </div>
+
+                    <div id="construtor-plano-alimentar" class="plano-builder" hidden>
+                        <div class="plano-resumo" aria-live="polite">
+                            <div class="resumo-metric">
+                                <div class="resumo-metric-header">
+                                    <span>Calorias</span>
+                                    <strong id="resumo-kcal">0 / — kcal</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="barra-kcal" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="resumo-metric">
+                                <div class="resumo-metric-header">
+                                    <span>Proteínas</span>
+                                    <strong id="resumo-prot">0 / — g</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="barra-prot" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="resumo-metric">
+                                <div class="resumo-metric-header">
+                                    <span>Carboidratos</span>
+                                    <strong id="resumo-carb">0 / — g</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="barra-carb" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="resumo-metric">
+                                <div class="resumo-metric-header">
+                                    <span>Gorduras</span>
+                                    <strong id="resumo-gord">0 / — g</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="barra-gord" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="lista-refeicoes" class="form-stack"></div>
+
+                        <div>
+                            <button type="button" id="btn-adicionar-refeicao" class="btn btn-secondary btn-auto">
+                                + Adicionar Refeição
+                            </button>
+                        </div>
+                    </div>
+
+                    <textarea id="planoAlimentar" name="planoAlimentar" hidden></textarea>
                 </div>
 
                 <div class="form-actions">

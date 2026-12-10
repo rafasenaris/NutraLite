@@ -629,3 +629,219 @@ details[open] summary::after {
         color: var(--color-text-muted);
     }
 }
+
+/* 8. MODAL AMPLIADO E MONTADOR DE PLANO ALIMENTAR */
+#modal-consulta {
+    max-width: 920px;
+}
+
+.plano-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+}
+
+.plano-builder {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.plano-builder[hidden] {
+    display: none;
+}
+
+.plano-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.resumo-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resumo-metric-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.resumo-metric-header span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+}
+
+.resumo-metric-header strong {
+    font-size: 0.92rem;
+    color: var(--color-text);
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background-color: var(--color-input-bg);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 999px;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.progress-fill.is-over {
+    background-color: #d97706;
+}
+
+.refeicao-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.refeicao-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.refeicao-header input {
+    height: 40px;
+    font-weight: 700;
+}
+
+.alimento-adder {
+    display: grid;
+    grid-template-columns: 2fr 1.1fr 0.9fr auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.autocomplete-box {
+    position: relative;
+}
+
+.autocomplete-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    box-shadow: 0 10px 24px rgba(17, 17, 17, 0.12);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 20;
+    list-style: none;
+}
+
+.autocomplete-list[hidden] {
+    display: none;
+}
+
+.autocomplete-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background-color: var(--color-row-hover);
+}
+
+.autocomplete-item strong {
+    font-size: 0.92rem;
+}
+
+.autocomplete-item small {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+.alimento-preview {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-input-border);
+    border-radius: var(--radius-control);
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.alimento-preview strong {
+    color: var(--color-text);
+}
+
+.refeicao-tabela {
+    font-size: 0.88rem;
+}
+
+.refeicao-tabela th,
+.refeicao-tabela td {
+    padding: 8px 10px;
+}
+
+.refeicao-subtotal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.86rem;
+    color: var(--color-text-muted);
+}
+
+.refeicao-subtotal strong {
+    color: var(--color-text);
+}
+
+.btn-remover-item {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .plano-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .alimento-adder {
+        grid-template-columns: 1fr;
+    }
+}
