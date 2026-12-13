@@ -221,30 +221,7 @@
         atualizarResumoPlano();
     };
 
-    // 4. MONTADOR INTERATIVO DE PLANO ALIMENTAR (BASE TACO)
-    const BASE_ALIMENTOS_TACO = [
-        { id: 1, nome: 'Arroz branco cozido', categoria: 'Cereais', kcal100g: 128, prot100g: 2.5, carb100g: 28.1, gord100g: 0.2, nomeUnidade: 'colher de sopa (25g)', pesoUnidadeG: 25 },
-        { id: 2, nome: 'Arroz integral cozido', categoria: 'Cereais', kcal100g: 124, prot100g: 2.6, carb100g: 25.8, gord100g: 1.0, nomeUnidade: 'colher de sopa (25g)', pesoUnidadeG: 25 },
-        { id: 3, nome: 'Feijão carioca cozido', categoria: 'Leguminosas', kcal100g: 76, prot100g: 4.8, carb100g: 13.6, gord100g: 0.5, nomeUnidade: 'concha média (80g)', pesoUnidadeG: 80 },
-        { id: 4, nome: 'Peito de frango grelhado', categoria: 'Carnes', kcal100g: 159, prot100g: 32.0, carb100g: 0.0, gord100g: 2.5, nomeUnidade: 'filé médio (120g)', pesoUnidadeG: 120 },
-        { id: 5, nome: 'Ovo de galinha cozido', categoria: 'Ovos', kcal100g: 146, prot100g: 13.3, carb100g: 0.6, gord100g: 9.5, nomeUnidade: 'unidade (50g)', pesoUnidadeG: 50 },
-        { id: 6, nome: 'Patinho moído grelhado', categoria: 'Carnes', kcal100g: 219, prot100g: 35.9, carb100g: 0.0, gord100g: 7.3, nomeUnidade: 'colher de sopa (30g)', pesoUnidadeG: 30 },
-        { id: 7, nome: 'Filé de tilápia grelhado', categoria: 'Pescados', kcal100g: 128, prot100g: 26.2, carb100g: 0.0, gord100g: 2.7, nomeUnidade: 'filé médio (120g)', pesoUnidadeG: 120 },
-        { id: 8, nome: 'Aveia em flocos', categoria: 'Cereais', kcal100g: 394, prot100g: 13.9, carb100g: 66.6, gord100g: 8.5, nomeUnidade: 'colher de sopa (15g)', pesoUnidadeG: 15 },
-        { id: 9, nome: 'Banana prata', categoria: 'Frutas', kcal100g: 98, prot100g: 1.3, carb100g: 26.0, gord100g: 0.1, nomeUnidade: 'unidade média (70g)', pesoUnidadeG: 70 },
-        { id: 10, nome: 'Maçã fuji com casca', categoria: 'Frutas', kcal100g: 56, prot100g: 0.3, carb100g: 15.2, gord100g: 0.0, nomeUnidade: 'unidade média (130g)', pesoUnidadeG: 130 },
-        { id: 11, nome: 'Pão de forma integral', categoria: 'Panificados', kcal100g: 253, prot100g: 9.4, carb100g: 49.9, gord100g: 3.7, nomeUnidade: 'fatia (25g)', pesoUnidadeG: 25 },
-        { id: 12, nome: 'Leite desnatado', categoria: 'Laticínios', kcal100g: 35, prot100g: 3.4, carb100g: 4.9, gord100g: 0.2, nomeUnidade: 'copo (200g)', pesoUnidadeG: 200 },
-        { id: 13, nome: 'Iogurte natural integral', categoria: 'Laticínios', kcal100g: 51, prot100g: 4.1, carb100g: 1.9, gord100g: 3.0, nomeUnidade: 'pote (170g)', pesoUnidadeG: 170 },
-        { id: 14, nome: 'Azeite de oliva extra virgem', categoria: 'Óleos e Gorduras', kcal100g: 884, prot100g: 0.0, carb100g: 0.0, gord100g: 100.0, nomeUnidade: 'colher de sopa (13g)', pesoUnidadeG: 13 },
-        { id: 15, nome: 'Batata-doce cozida', categoria: 'Tubérculos', kcal100g: 77, prot100g: 0.6, carb100g: 18.4, gord100g: 0.1, nomeUnidade: 'porção média (100g)', pesoUnidadeG: 100 },
-        { id: 16, nome: 'Whey Protein concentrado', categoria: 'Suplementos', kcal100g: 400, prot100g: 80.0, carb100g: 8.0, gord100g: 5.5, nomeUnidade: 'scoop (30g)', pesoUnidadeG: 30 },
-        { id: 17, nome: 'Pasta de amendoim integral', categoria: 'Oleaginosas', kcal100g: 588, prot100g: 25.0, carb100g: 20.0, gord100g: 50.0, nomeUnidade: 'colher de sopa (15g)', pesoUnidadeG: 15 },
-        { id: 18, nome: 'Brócolis cozido', categoria: 'Hortaliças', kcal100g: 25, prot100g: 2.1, carb100g: 4.4, gord100g: 0.5, nomeUnidade: 'xícara (80g)', pesoUnidadeG: 80 },
-        { id: 19, nome: 'Queijo minas frescal', categoria: 'Laticínios', kcal100g: 264, prot100g: 17.4, carb100g: 3.2, gord100g: 20.2, nomeUnidade: 'fatia média (30g)', pesoUnidadeG: 30 },
-        { id: 20, nome: 'Tapioca (goma hidratada)', categoria: 'Cereais', kcal100g: 240, prot100g: 0.0, carb100g: 60.0, gord100g: 0.0, nomeUnidade: 'colher de sopa (20g)', pesoUnidadeG: 20 },
-    ];
-
+    // 4. MONTADOR INTERATIVO DE PLANO ALIMENTAR (BASE TACO VIA API)
     const SUGESTOES_REFEICAO = [
         'Refeição 1 — Café da Manhã (07:30)',
         'Refeição 2 — Lanche da Manhã (10:00)',
@@ -254,15 +231,17 @@
         'Refeição 6 — Ceia (22:00)',
     ];
 
-    // Função isolada para futura troca por fetch('/api/alimentos?q=' + encodeURIComponent(termo))
-    const buscarAlimentos = (termo) => {
-        const normalizado = (termo || '').trim().toLowerCase();
-        if (!normalizado) return BASE_ALIMENTOS_TACO.slice(0, 8);
-        return BASE_ALIMENTOS_TACO.filter(
-            (a) =>
-                a.nome.toLowerCase().includes(normalizado) ||
-                a.categoria.toLowerCase().includes(normalizado)
-        );
+    const buscarAlimentos = async (termo) => {
+        const normalizado = (termo || '').trim();
+        if (normalizado.length < 2) return [];
+        try {
+            const resp = await fetch(`/api/alimentos?q=${encodeURIComponent(normalizado)}`);
+            if (!resp.ok) return [];
+            return await resp.json();
+        } catch (err) {
+            console.error('Erro ao buscar alimentos TACO:', err);
+            return [];
+        }
     };
 
     const btnTogglePlano = document.getElementById('btn-toggle-plano');
@@ -524,8 +503,15 @@
                 `;
             };
 
-            const mostrarSugestoes = (termo) => {
-                const resultados = buscarAlimentos(termo);
+            let debounceTimer = null;
+
+            const mostrarSugestoes = async (termo) => {
+                if ((termo || '').trim().length < 2) {
+                    listaAuto.innerHTML = '';
+                    listaAuto.hidden = true;
+                    return;
+                }
+                const resultados = await buscarAlimentos(termo);
                 listaAuto.innerHTML = '';
                 if (resultados.length === 0) {
                     listaAuto.hidden = true;
@@ -550,11 +536,19 @@
                 listaAuto.hidden = false;
             };
 
-            inputBusca.addEventListener('focus', () => mostrarSugestoes(inputBusca.value));
+            inputBusca.addEventListener('focus', () => {
+                if (inputBusca.value.trim().length >= 2) {
+                    mostrarSugestoes(inputBusca.value);
+                }
+            });
             inputBusca.addEventListener('input', () => {
                 alimentoSelecionado = null;
-                mostrarSugestoes(inputBusca.value);
                 atualizarPreview();
+                clearTimeout(debounceTimer);
+                const termoAtual = inputBusca.value;
+                debounceTimer = setTimeout(() => {
+                    mostrarSugestoes(termoAtual);
+                }, 250);
             });
             inputBusca.addEventListener('blur', () => {
                 setTimeout(() => {
